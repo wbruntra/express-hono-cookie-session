@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { honoCookieSession } from '../hono.js'
+import { honoCookieSession } from '../src/hono.js'
 
 const app = new Hono()
 app.use(honoCookieSession({ name: 'session', keys: ['replace-me'], maxAge: 90 * 24 * 60 * 60 * 1000 }))

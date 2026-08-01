@@ -12,11 +12,17 @@ vice versa.
 import cookieSession from 'express-hono-cookie-session'
 
 app.use(cookieSession({
-  name: 'talent-manager',
+  name: 'my-app-session',
   keys: [process.env.COOKIE_KEY],
   maxAge: 90 * 24 * 60 * 60 * 1000,
 }))
 // `req.session` behaves like cookie-session.
+```
+
+CommonJS applications can use the same drop-in shape:
+
+```js
+const cookieSession = require('express-hono-cookie-session')
 ```
 
 ## Hono
@@ -24,12 +30,16 @@ app.use(cookieSession({
 ```js
 import { honoCookieSession } from 'express-hono-cookie-session/hono'
 
-app.use(honoCookieSession({ name: 'talent-manager', keys: [process.env.COOKIE_KEY] }))
+app.use(honoCookieSession({ name: 'my-app-session', keys: [process.env.COOKIE_KEY] }))
 app.get('/', (c) => {
   const session = c.get('session')
   session.userId = '123'
   return c.json(session)
 })
+```
+
+```js
+const { honoCookieSession } = require('express-hono-cookie-session/hono')
 ```
 
 The same name, keys, signing algorithm (SHA-1 by default for `cookie-session`
@@ -53,3 +63,15 @@ bun test
 
 The test suite verifies legacy `cookie-session` → Hono → replacement Express
 interoperability.
+
+## Package layout
+
+- `src/express.js` and `src/express.d.ts`: Express middleware source and types.
+- `src/hono.js` and `src/hono.d.ts`: Hono subpath middleware source and types.
+- `test/`: Bun test suite.
+- `examples/`: runnable applications, not included in the published package.
+- `dist/`: generated ESM and CommonJS files published by npm.
+
+Run `bun run build` before packing manually. `npm publish` runs `prepack`
+automatically. Consumers use only the public package entry points:
+`express-hono-cookie-session` and `express-hono-cookie-session/hono`.

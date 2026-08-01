@@ -2,8 +2,8 @@ import { test, expect } from 'bun:test'
 import express from 'express'
 import legacyCookieSession from 'cookie-session'
 import { Hono } from 'hono'
-import cookieSession from './index.js'
-import { honoCookieSession } from './hono.js'
+import cookieSession from '../src/express.js'
+import { honoCookieSession } from '../src/hono.js'
 
 const keys = ['current-key', 'previous-key']
 

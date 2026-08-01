@@ -1,5 +1,5 @@
 import express from 'express'
-import cookieSession from '../index.js'
+import cookieSession from '../src/express.js'
 
 const app = express()
 app.use(cookieSession({ name: 'session', keys: ['replace-me'], maxAge: 90 * 24 * 60 * 60 * 1000 }))

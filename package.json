@@ -2,23 +2,35 @@
   "name": "express-hono-cookie-session",
   "version": "0.1.0",
   "description": "cookie-session-compatible signed sessions for Express and Hono",
-  "main": "./index.js",
-  "types": "./index.d.ts",
+  "main": "./dist/express.cjs",
+  "module": "./dist/express.js",
+  "types": "./src/express.d.ts",
   "exports": {
     ".": {
-      "types": "./index.d.ts",
-      "default": "./index.js"
+      "types": "./src/express.d.ts",
+      "import": "./dist/express.js",
+      "require": "./dist/express.cjs"
     },
     "./hono": {
-      "types": "./hono.d.ts",
-      "default": "./hono.js"
+      "types": "./src/hono.d.ts",
+      "import": "./dist/hono.js",
+      "require": "./dist/hono.cjs"
     }
   },
   "type": "module",
   "private": false,
   "scripts": {
+    "build:esm": "bun build src/express.js src/hono.js --outdir dist --format esm --target node",
+    "build:cjs": "bun build src/express.js --outfile dist/express.cjs --format cjs --target node && bun build src/hono.js --outfile dist/hono.cjs --format cjs --target node && bun scripts/normalize-cjs-exports.mjs",
+    "build": "bun run build:esm && bun run build:cjs",
+    "prepack": "bun run build",
     "test": "bun test"
   },
+  "files": [
+    "dist",
+    "src/*.d.ts",
+    "README.md"
+  ],
   "devDependencies": {
     "@types/bun": "latest",
     "cookie-session": "^2.1.1",

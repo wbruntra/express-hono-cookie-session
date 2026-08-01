@@ -1,4 +1,4 @@
-import { parseCookies, serializeCookie, serializeSession, deserializeSession, keyIndex } from './index.js'
+import { parseCookies, serializeCookie, serializeSession, deserializeSession } from './express.js'
 
 const bytesToBase64 = (bytes) => {
   let string = ''
