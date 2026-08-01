@@ -1,0 +1,37 @@
+{
+  "name": "express-hono-cookie-session",
+  "version": "0.1.0",
+  "description": "cookie-session-compatible signed sessions for Express and Hono",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./hono": {
+      "types": "./hono.d.ts",
+      "default": "./hono.js"
+    }
+  },
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "cookie-session": "^2.1.1",
+    "express": "^5.2.1",
+    "hono": "^4.12.33"
+  },
+  "peerDependencies": {
+    "express": ">=4",
+    "hono": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "hono": {
+      "optional": true
+    }
+  }
+}
