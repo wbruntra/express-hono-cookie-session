@@ -1,6 +1,17 @@
+/**
+ * A Keygrip-compatible signer, accepted for interop with existing apps.
+ * When supplied instead of a string array, it is used verbatim for signing
+ * and key-index lookup. Not supported by the Hono middleware, which requires
+ * a non-empty `string[]`.
+ */
+export interface KeygripLike {
+  sign(data: string): string
+  index(data: string, digest: string): number
+}
+
 export interface CookieSessionOptions {
   name?: string
-  keys?: string[]
+  keys?: string[] | KeygripLike
   secret?: string
   algorithm?: string
   signed?: boolean

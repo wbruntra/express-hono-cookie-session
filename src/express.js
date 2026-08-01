@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import onHeaders from 'on-headers'
 
 const base64url = (value) => value.replace(/\//g, '_').replace(/\+/g, '-').replace(/=+$/g, '')
 const toBase64 = (value) => Buffer.from(value, 'utf8').toString('base64')
@@ -144,11 +145,7 @@ export default function cookieSession(options = {}) {
       }
     }
 
-    const originalWriteHead = res.writeHead
-    res.writeHead = function patchedWriteHead(...args) {
-      writeSession()
-      return originalWriteHead.apply(this, args)
-    }
+    onHeaders(res, writeSession)
     next()
   }
 }

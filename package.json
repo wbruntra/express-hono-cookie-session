@@ -2,6 +2,22 @@
   "name": "express-hono-cookie-session",
   "version": "0.1.0",
   "description": "cookie-session-compatible signed sessions for Express and Hono",
+  "license": "MIT",
+  "author": "William Bruntrager <w.bruntrager@gmail.com>",
+  "keywords": [
+    "cookie-session",
+    "session",
+    "cookie",
+    "cookies",
+    "express",
+    "hono",
+    "signed",
+    "hmac",
+    "middleware"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "main": "./dist/express.cjs",
   "module": "./dist/express.js",
   "types": "./src/express.d.ts",
@@ -20,8 +36,8 @@
   "type": "module",
   "private": false,
   "scripts": {
-    "build:esm": "bun build src/express.js src/hono.js --outdir dist --format esm --target node",
-    "build:cjs": "bun build src/express.js --outfile dist/express.cjs --format cjs --target node && bun build src/hono.js --outfile dist/hono.cjs --format cjs --target node && bun scripts/normalize-cjs-exports.mjs",
+    "build:esm": "bun build src/express.js src/hono.js --outdir dist --format esm --target node --external on-headers",
+    "build:cjs": "bun build src/express.js --outfile dist/express.cjs --format cjs --target node --external on-headers && bun build src/hono.js --outfile dist/hono.cjs --format cjs --target node --external on-headers && bun scripts/normalize-cjs-exports.mjs",
     "build": "bun run build:esm && bun run build:cjs",
     "prepack": "bun run build",
     "test": "bun test"
@@ -29,8 +45,12 @@
   "files": [
     "dist",
     "src/*.d.ts",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "dependencies": {
+    "on-headers": "~1.1.0"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "cookie-session": "^2.1.1",
